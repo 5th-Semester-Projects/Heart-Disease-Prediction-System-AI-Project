@@ -1,0 +1,12 @@
+# Heart Disease Prediction System - Dependencies
+# Install using: pip install -r requirements.txt
+
+pandas>=1.3.0
+numpy>=1.21.0
+scikit-learn>=1.0.0
+matplotlib>=3.4.0
+seaborn>=0.11.0
+fpdf2>=2.7.0
+
+# Note: tkinter comes built-in with Python
+# All visualization features use matplotlib embedded in Tkinter

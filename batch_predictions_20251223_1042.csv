@@ -1,0 +1,6 @@
+row,age,sex,prediction,confidence,risk_level
+1,55,Male,Disease,83.6%,High Risk
+2,62,Female,Healthy,70.6%,Low Risk
+3,45,Male,Disease,90.3%,High Risk
+4,70,Male,Healthy,94.0%,Low Risk
+5,38,Female,Disease,99.3%,High Risk
