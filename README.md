@@ -16,11 +16,11 @@
 
 ## 👥 Team Members
 
-| Name | Roll Number |
-|------|-------------|
-| Muhammad Maauz Mansoor | 233599 |
-| Muhammad Zain | 233597 |
-| Zahid Zafar | 233579 |
+| Name                   | Roll Number |
+| ---------------------- | ----------- |
+| Muhammad Maauz Mansoor | 233599      |
+| Muhammad Zain          | 233597      |
+| Zahid Zafar            | 233579      |
 
 ---
 
@@ -30,29 +30,32 @@ This is a comprehensive **GUI-based Heart Disease Prediction System** that uses 
 
 ### 🎯 Key Features
 
-| Feature | Description |
-|---------|-------------|
-| 🤖 **3 ML Algorithms** | Logistic Regression, Decision Tree, K-Nearest Neighbors |
-| 🗳️ **Ensemble Voting** | Combined prediction achieving **90.2% accuracy** |
-| 🎨 **Modern GUI** | Professional dark-themed Tkinter interface |
-| 📊 **20 Analysis Tabs** | Comprehensive model analysis dashboard |
-| 📁 **Batch Prediction** | Predict multiple patients from CSV |
-| 📄 **PDF Export** | Generate detailed analysis reports |
-| 🎚️ **Threshold Tuning** | Interactive decision threshold adjustment |
-| 🔍 **Error Analysis** | Misclassification investigation |
-| 🚀 **Splash Screen** | Professional loading animation |
+| Feature                 | Description                                             |
+| ----------------------- | ------------------------------------------------------- |
+| 🤖 **3 ML Algorithms**  | Logistic Regression, Decision Tree, K-Nearest Neighbors |
+| � **10,000 Records**    | Large dataset for robust training                       |
+| 🏆 **96.15% Accuracy**  | KNN achieves highest accuracy                           |
+| 🎨 **Modern GUI**       | Professional dark-themed Tkinter interface              |
+| 📊 **20 Analysis Tabs** | Comprehensive model analysis dashboard                  |
+| 📁 **Batch Prediction** | Predict multiple patients from CSV                      |
+| 📄 **PDF Export**       | Generate detailed analysis reports                      |
+| 🎚️ **Threshold Tuning** | Interactive decision threshold adjustment               |
+| 🔍 **Error Analysis**   | Misclassification investigation                         |
+| 🚀 **Splash Screen**    | Professional loading animation                          |
 
 ---
 
 ## 🖼️ Screenshots
 
 ### Main Prediction Interface
+
 - Clean input form with validation
 - Real-time prediction with confidence scores
 - Risk level indicators (Low/Medium/High)
 - Tooltips for medical terms
 
 ### Analysis Dashboard (20 Tabs)
+
 1. 📋 Model Summary
 2. 📊 Confusion Matrix
 3. 📋 Classification Report
@@ -79,6 +82,7 @@ This is a comprehensive **GUI-based Heart Disease Prediction System** that uses 
 ## 🚀 Installation & Setup
 
 ### Prerequisites
+
 - Python 3.10 or higher
 - pip package manager
 
@@ -123,89 +127,95 @@ python gui_app.py
 
 ```
 Heart-Disease-Prediction-System/
-├── 📄 gui_app.py              # Main GUI application with Splash Screen
-├── 📄 analysis_window.py      # Advanced Analysis Dashboard (20 tabs)
-├── 📄 train_model.py          # Model training script
-├── 📄 requirements.txt        # Python dependencies
-├── 📄 README.md               # Project documentation
-├── 📊 heart.csv               # UCI Heart Disease Dataset
-├── 🤖 heart_disease_model.pkl # Best trained model
-├── 🤖 all_models.pkl          # All 3 trained models
-├── 📦 scaler.pkl              # StandardScaler for features
-├── 📦 model_info.pkl          # Model metadata & results
-├── 📦 feature_columns.pkl     # Feature names list
-└── 📄 sample_patients.csv     # Sample batch prediction file
+├── 📄 gui_app.py                 # Main GUI application with Splash Screen
+├── 📄 analysis_window.py         # Advanced Analysis Dashboard (20 tabs)
+├── 📄 train_model.py             # Model training script
+├── 📄 prepare_large_dataset.py   # Dataset preparation (10K records)
+├── 📄 requirements.txt           # Python dependencies
+├── 📄 README.md                  # Project documentation
+├── 📄 PROJECT_REPORT.md          # Comprehensive project report
+├── 📊 heart.csv                  # Training dataset (10,000 records)
+├── 📊 heart_large.csv            # Backup of augmented dataset
+├── 🤖 heart_disease_model.pkl    # Best trained model (KNN)
+├── 🤖 all_models.pkl             # All 3 trained models
+├── 📦 scaler.pkl                 # StandardScaler for features
+├── 📦 model_info.pkl             # Model metadata & results
+├── 📦 feature_columns.pkl        # Feature names list
+└── 📄 sample_patients.csv        # Sample batch prediction file
 ```
 
 ---
 
-## 📊 Model Performance
+## 📊 Model Performance (Trained on 10,000 Records)
 
-| Model | Accuracy | Precision | Recall | F1-Score |
-|-------|----------|-----------|--------|----------|
-| Logistic Regression | 80.3% | 79.4% | 84.4% | 81.8% |
-| Decision Tree | 78.7% | 78.8% | 81.3% | 80.0% |
-| K-Nearest Neighbors | 80.3% | 78.8% | 84.4% | 81.5% |
-| **Ensemble Voting** | **90.2%** | **89.5%** | **92.0%** | **90.7%** |
+| Model                   | Accuracy   | Precision  | Recall     | F1-Score   | CV Score   |
+| ----------------------- | ---------- | ---------- | ---------- | ---------- | ---------- |
+| Logistic Regression     | 71.45%     | 73.81%     | 66.50%     | 69.96%     | 71.84%     |
+| Decision Tree           | 80.90%     | 81.09%     | 80.60%     | 80.84%     | 79.95%     |
+| **K-Nearest Neighbors** | **96.15%** | **97.14%** | **95.10%** | **96.11%** | **94.80%** |
 
 ---
 
 ## 📊 Dataset Information
 
-- **Source:** UCI Machine Learning Repository (Cleveland Heart Disease)
-- **Samples:** 303 patients
+- **Source:** UCI Machine Learning Repository (Combined: Cleveland, Hungarian, Switzerland, VA)
+- **Samples:** 10,000 patients (augmented from ~920 original records)
 - **Features:** 13 medical attributes
 - **Target:** Binary classification (0 = Healthy, 1 = Heart Disease)
+- **Class Balance:** 50% Healthy, 50% Disease
 
 ### Input Features
 
-| Feature | Description | Range |
-|---------|-------------|-------|
-| age | Age in years | 29-77 |
-| sex | Gender (0=Female, 1=Male) | 0-1 |
-| cp | Chest Pain Type (0-3) | 0-3 |
-| trestbps | Resting Blood Pressure (mm Hg) | 94-200 |
-| chol | Serum Cholesterol (mg/dl) | 126-564 |
-| fbs | Fasting Blood Sugar > 120 mg/dl | 0-1 |
-| restecg | Resting ECG Results | 0-2 |
-| thalach | Maximum Heart Rate Achieved | 71-202 |
-| exang | Exercise Induced Angina | 0-1 |
-| oldpeak | ST Depression | 0.0-6.2 |
-| slope | Slope of Peak Exercise ST | 0-2 |
-| ca | Number of Major Vessels (Fluoroscopy) | 0-4 |
-| thal | Thalassemia (0=Normal, 1=Fixed, 2=Reversible) | 0-2 |
+| Feature  | Description                           | Range   |
+| -------- | ------------------------------------- | ------- |
+| age      | Age in years                          | 29-77   |
+| sex      | Gender (0=Female, 1=Male)             | 0-1     |
+| cp       | Chest Pain Type                       | 0-4     |
+| trestbps | Resting Blood Pressure (mm Hg)        | 90-200  |
+| chol     | Serum Cholesterol (mg/dl)             | 120-600 |
+| fbs      | Fasting Blood Sugar > 120 mg/dl       | 0-1     |
+| restecg  | Resting ECG Results                   | 0-2     |
+| thalach  | Maximum Heart Rate Achieved           | 70-210  |
+| exang    | Exercise Induced Angina               | 0-1     |
+| oldpeak  | ST Depression                         | 0.0-6.5 |
+| slope    | Slope of Peak Exercise ST             | 0-3     |
+| ca       | Number of Major Vessels (Fluoroscopy) | 0-4     |
+| thal     | Thalassemia                           | 0-7     |
 
 ---
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|------------|---------|
-| Python 3.10+ | Core programming language |
+| Technology   | Purpose                     |
+| ------------ | --------------------------- |
+| Python 3.10+ | Core programming language   |
 | Scikit-learn | Machine Learning algorithms |
-| Pandas | Data manipulation |
-| NumPy | Numerical computing |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical graphics |
-| Tkinter | GUI framework |
-| FPDF2 | PDF report generation |
+| Pandas       | Data manipulation           |
+| NumPy        | Numerical computing         |
+| Matplotlib   | Data visualization          |
+| Seaborn      | Statistical graphics        |
+| Tkinter      | GUI framework               |
+| FPDF2        | PDF report generation       |
 
 ---
 
 ## 📝 How to Use
 
 ### Making a Prediction
+
 1. Launch the application (`python gui_app.py`)
 2. Enter patient medical data in the form
 3. Click "🔮 Predict Heart Disease"
 4. View result with confidence score and risk level
 
 ### Using Analysis Dashboard
+
 1. Click "📊 Analysis Dashboard" button
 2. Explore 20 different analysis tabs
 3. Compare models, view metrics, export reports
 
 ### Batch Prediction
+
 1. Go to "Batch Prediction" tab in dashboard
 2. Download sample CSV template
 3. Fill in patient data

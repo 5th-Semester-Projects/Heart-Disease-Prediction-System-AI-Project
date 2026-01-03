@@ -222,7 +222,7 @@ class AnalysisWindow:
             ("Course:", "Artificial Intelligence"),
             ("Institution:", "Air University Multan Campus"),
             ("Team:", "Muhammad Maauz Mansoor (233599), Muhammad Zain (233597), Zahid Zafar (233579)"),
-            ("Dataset:", "UCI Heart Disease Dataset (Cleveland) - 303 samples, 13 features"),
+            ("Dataset:", "UCI Heart Disease Dataset (Combined) - 10,000 samples, 13 features"),
             ("Algorithms:", "Logistic Regression, Decision Tree, K-Nearest Neighbors"),
         ]
         
@@ -2291,84 +2291,90 @@ class AnalysisWindow:
                     bg=self.colors['bg_dark'], fg=self.colors['warning']).pack(expand=True)
             return
         
-        # Title
-        tk.Label(tab, text="📈 UCI Heart Disease Dataset Visualization", font=("Segoe UI", 16, "bold"),
-                bg=self.colors['bg_dark'], fg=self.colors['primary']).pack(anchor='w', padx=20, pady=(15, 5))
-        
-        tk.Label(tab, text=f"Dataset: {len(self.df)} samples, {len(self.df.columns)} features | Source: UCI/Kaggle",
-                font=("Segoe UI", 10), bg=self.colors['bg_dark'], fg=self.colors['text_muted']).pack(anchor='w', padx=20)
-        
-        # Create figure with 4 subplots
-        fig = Figure(figsize=(14, 8), dpi=100, facecolor=self.colors['bg_dark'])
-        
-        # 1. Target Distribution (Pie Chart)
-        ax1 = fig.add_subplot(221)
-        target_counts = self.df['target'].value_counts()
-        colors_pie = [self.colors['success'], self.colors['danger']]
-        labels = ['Healthy (0)', 'Disease (1)']
-        explode = (0.02, 0.02)
-        
-        wedges, texts, autotexts = ax1.pie(target_counts, labels=labels, colors=colors_pie,
-                                           autopct='%1.1f%%', startangle=90, explode=explode,
-                                           textprops={'color': self.colors['text'], 'fontsize': 9})
-        ax1.set_title('Target Distribution', fontsize=11, color=self.colors['text'], fontweight='bold')
-        
-        # 2. Age Distribution by Target
-        ax2 = fig.add_subplot(222)
-        healthy = self.df[self.df['target'] == 0]['age']
-        disease = self.df[self.df['target'] == 1]['age']
-        
-        ax2.hist([healthy, disease], bins=15, color=[self.colors['success'], self.colors['danger']],
-                label=['Healthy', 'Disease'], alpha=0.7, edgecolor='white')
-        ax2.set_xlabel('Age', fontsize=10, color=self.colors['text'])
-        ax2.set_ylabel('Count', fontsize=10, color=self.colors['text'])
-        ax2.set_title('Age Distribution by Target', fontsize=11, color=self.colors['text'], fontweight='bold')
-        ax2.legend(fontsize=8)
-        ax2.set_facecolor(self.colors['bg_secondary'])
-        ax2.tick_params(colors=self.colors['text'])
-        
-        # 3. Gender vs Target
-        ax3 = fig.add_subplot(223)
-        gender_target = pd.crosstab(self.df['sex'], self.df['target'])
-        gender_target.plot(kind='bar', ax=ax3, color=[self.colors['success'], self.colors['danger']],
+        try:
+            # Title
+            tk.Label(tab, text="📈 UCI Heart Disease Dataset Visualization", font=("Segoe UI", 16, "bold"),
+                    bg=self.colors['bg_dark'], fg=self.colors['primary']).pack(anchor='w', padx=20, pady=(15, 5))
+            
+            tk.Label(tab, text=f"Dataset: {len(self.df)} samples, {len(self.df.columns)} features | Source: UCI/Kaggle",
+                    font=("Segoe UI", 10), bg=self.colors['bg_dark'], fg=self.colors['text_muted']).pack(anchor='w', padx=20)
+            
+            # Create figure with 4 subplots
+            fig = Figure(figsize=(14, 8), dpi=100, facecolor=self.colors['bg_dark'])
+            
+            # 1. Target Distribution (Pie Chart)
+            ax1 = fig.add_subplot(221)
+            target_counts = self.df['target'].value_counts()
+            colors_pie = [self.colors['success'], self.colors['danger']]
+            labels = ['Healthy (0)', 'Disease (1)']
+            explode = (0.02, 0.02)
+            
+            wedges, texts, autotexts = ax1.pie(target_counts, labels=labels, colors=colors_pie,
+                                               autopct='%1.1f%%', startangle=90, explode=explode,
+                                               textprops={'color': self.colors['text'], 'fontsize': 9})
+            ax1.set_title('Target Distribution', fontsize=11, color=self.colors['text'], fontweight='bold')
+            
+            # 2. Age Distribution by Target
+            ax2 = fig.add_subplot(222)
+            healthy = self.df[self.df['target'] == 0]['age']
+            disease = self.df[self.df['target'] == 1]['age']
+            
+            ax2.hist([healthy, disease], bins=15, color=[self.colors['success'], self.colors['danger']],
+                    label=['Healthy', 'Disease'], alpha=0.7, edgecolor='white')
+            ax2.set_xlabel('Age', fontsize=10, color=self.colors['text'])
+            ax2.set_ylabel('Count', fontsize=10, color=self.colors['text'])
+            ax2.set_title('Age Distribution by Target', fontsize=11, color=self.colors['text'], fontweight='bold')
+            ax2.legend(fontsize=8)
+            ax2.set_facecolor(self.colors['bg_secondary'])
+            ax2.tick_params(colors=self.colors['text'])
+            
+            # 3. Gender vs Target
+            ax3 = fig.add_subplot(223)
+            gender_target = pd.crosstab(self.df['sex'], self.df['target'])
+            gender_target.plot(kind='bar', ax=ax3, color=[self.colors['success'], self.colors['danger']],
+                              edgecolor='white', width=0.7)
+            ax3.set_xticklabels(['Female', 'Male'], rotation=0, fontsize=10, color=self.colors['text'])
+            ax3.set_xlabel('Gender', fontsize=10, color=self.colors['text'])
+            ax3.set_ylabel('Count', fontsize=10, color=self.colors['text'])
+            ax3.set_title('Heart Disease by Gender', fontsize=11, color=self.colors['text'], fontweight='bold')
+            ax3.legend(['Healthy', 'Disease'], fontsize=8)
+            ax3.set_facecolor(self.colors['bg_secondary'])
+            ax3.tick_params(colors=self.colors['text'])
+            
+            # 4. Chest Pain Type Distribution
+            ax4 = fig.add_subplot(224)
+            cp_target = pd.crosstab(self.df['cp'], self.df['target'])
+            cp_target.plot(kind='bar', ax=ax4, color=[self.colors['success'], self.colors['danger']],
                           edgecolor='white', width=0.7)
-        ax3.set_xticklabels(['Female', 'Male'], rotation=0, fontsize=10, color=self.colors['text'])
-        ax3.set_xlabel('Gender', fontsize=10, color=self.colors['text'])
-        ax3.set_ylabel('Count', fontsize=10, color=self.colors['text'])
-        ax3.set_title('Heart Disease by Gender', fontsize=11, color=self.colors['text'], fontweight='bold')
-        ax3.legend(['Healthy', 'Disease'], fontsize=8)
-        ax3.set_facecolor(self.colors['bg_secondary'])
-        ax3.tick_params(colors=self.colors['text'])
+            # Dynamic labels based on actual cp values
+            cp_labels = ['Type 0', 'Type 1', 'Type 2', 'Type 3', 'Type 4'][:len(cp_target)]
+            ax4.set_xticklabels(cp_labels, rotation=0, fontsize=8, color=self.colors['text'])
+            ax4.set_xlabel('Chest Pain Type', fontsize=10, color=self.colors['text'])
+            ax4.set_ylabel('Count', fontsize=10, color=self.colors['text'])
+            ax4.set_title('Heart Disease by Chest Pain Type', fontsize=11, color=self.colors['text'], fontweight='bold')
+            ax4.legend(['Healthy', 'Disease'], fontsize=8)
+            ax4.set_facecolor(self.colors['bg_secondary'])
+            ax4.tick_params(colors=self.colors['text'])
+            
+            fig.tight_layout(pad=2.5)
+            
+            # Embed in Tkinter
+            canvas = FigureCanvasTkAgg(fig, master=tab)
+            canvas.draw()
+            canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True, padx=20, pady=10)
+            
+            # Dataset statistics
+            stats_frame = tk.Frame(tab, bg=self.colors['bg_secondary'])
+            stats_frame.pack(fill=tk.X, padx=20, pady=5)
+            
+            stats = f"📊 Quick Stats: Total={len(self.df)} | Healthy={len(self.df[self.df['target']==0])} | Disease={len(self.df[self.df['target']==1])} | Avg Age={self.df['age'].mean():.1f} | Male={len(self.df[self.df['sex']==1])} | Female={len(self.df[self.df['sex']==0])}"
+            
+            tk.Label(stats_frame, text=stats, font=("Segoe UI", 9),
+                    bg=self.colors['bg_secondary'], fg=self.colors['text'], pady=8).pack()
         
-        # 4. Chest Pain Type Distribution
-        ax4 = fig.add_subplot(224)
-        cp_target = pd.crosstab(self.df['cp'], self.df['target'])
-        cp_target.plot(kind='bar', ax=ax4, color=[self.colors['success'], self.colors['danger']],
-                      edgecolor='white', width=0.7)
-        ax4.set_xticklabels(['Typical\nAngina', 'Atypical\nAngina', 'Non-anginal\nPain', 'Asymptomatic'],
-                           rotation=0, fontsize=8, color=self.colors['text'])
-        ax4.set_xlabel('Chest Pain Type', fontsize=10, color=self.colors['text'])
-        ax4.set_ylabel('Count', fontsize=10, color=self.colors['text'])
-        ax4.set_title('Heart Disease by Chest Pain Type', fontsize=11, color=self.colors['text'], fontweight='bold')
-        ax4.legend(['Healthy', 'Disease'], fontsize=8)
-        ax4.set_facecolor(self.colors['bg_secondary'])
-        ax4.tick_params(colors=self.colors['text'])
-        
-        fig.tight_layout(pad=2.5)
-        
-        # Embed in Tkinter
-        canvas = FigureCanvasTkAgg(fig, master=tab)
-        canvas.draw()
-        canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True, padx=20, pady=10)
-        
-        # Dataset statistics
-        stats_frame = tk.Frame(tab, bg=self.colors['bg_secondary'])
-        stats_frame.pack(fill=tk.X, padx=20, pady=5)
-        
-        stats = f"📊 Quick Stats: Total={len(self.df)} | Healthy={len(self.df[self.df['target']==0])} | Disease={len(self.df[self.df['target']==1])} | Avg Age={self.df['age'].mean():.1f} | Male={len(self.df[self.df['sex']==1])} | Female={len(self.df[self.df['sex']==0])}"
-        
-        tk.Label(stats_frame, text=stats, font=("Segoe UI", 9),
-                bg=self.colors['bg_secondary'], fg=self.colors['text'], pady=8).pack()
+        except Exception as e:
+            tk.Label(tab, text=f"⚠️ Error creating visualization: {str(e)}", font=("Segoe UI", 12),
+                    bg=self.colors['bg_dark'], fg=self.colors['warning']).pack(expand=True)
     
     def create_batch_prediction_tab(self):
         """Tab: Batch Prediction - Upload CSV for multiple predictions"""
@@ -2800,9 +2806,9 @@ Example row: 55, 1, 2, 140, 250, 0, 1, 160, 0, 1.5, 1, 0, 2
         text_widget.insert(tk.END, "🔧 TECHNICAL DETAILS\n", "header")
         text_widget.insert(tk.END, "─" * 40 + "\n", "separator")
         tech_info = """
-  • Dataset:      UCI Heart Disease Dataset (Cleveland) - 303 samples, 13 features
+  • Dataset:      UCI Heart Disease Dataset (Combined) - 10,000 samples, 13 features
   • Algorithms:   Logistic Regression, Decision Tree, K-Nearest Neighbors
-  • Best Score:   80.3% (Individual) | 90.2% (Ensemble Voting)
+  • Best Score:   96.15% (KNN) | 92.7% (Ensemble Soft Voting)
   • Libraries:    Python, Scikit-learn, Pandas, NumPy, Matplotlib, Tkinter
   • Features:     20 Analysis Tabs, PDF Export, Batch Prediction, Interactive Threshold
 """

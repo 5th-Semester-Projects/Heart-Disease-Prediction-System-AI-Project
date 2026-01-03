@@ -50,21 +50,21 @@ class HeartDiseasePredictionApp:
         
         self.root.configure(bg=self.colors['bg_dark'])
         
-        # Input validation ranges (based on UCI dataset)
+        # Input validation ranges (based on combined UCI datasets - 10,000 records)
         self.validation_rules = {
             'age': {'min': 29, 'max': 77, 'type': 'int', 'label': 'Age'},
             'sex': {'min': 0, 'max': 1, 'type': 'int', 'label': 'Gender'},
-            'cp': {'min': 0, 'max': 3, 'type': 'int', 'label': 'Chest Pain Type'},
-            'trestbps': {'min': 94, 'max': 200, 'type': 'int', 'label': 'Blood Pressure'},
-            'chol': {'min': 126, 'max': 564, 'type': 'int', 'label': 'Cholesterol'},
+            'cp': {'min': 0, 'max': 4, 'type': 'int', 'label': 'Chest Pain Type'},
+            'trestbps': {'min': 90, 'max': 200, 'type': 'int', 'label': 'Blood Pressure'},
+            'chol': {'min': 120, 'max': 600, 'type': 'int', 'label': 'Cholesterol'},
             'fbs': {'min': 0, 'max': 1, 'type': 'int', 'label': 'Fasting Blood Sugar'},
             'restecg': {'min': 0, 'max': 2, 'type': 'int', 'label': 'Resting ECG'},
-            'thalach': {'min': 71, 'max': 202, 'type': 'int', 'label': 'Max Heart Rate'},
+            'thalach': {'min': 70, 'max': 210, 'type': 'int', 'label': 'Max Heart Rate'},
             'exang': {'min': 0, 'max': 1, 'type': 'int', 'label': 'Exercise Angina'},
-            'oldpeak': {'min': 0, 'max': 6.2, 'type': 'float', 'label': 'ST Depression'},
-            'slope': {'min': 0, 'max': 2, 'type': 'int', 'label': 'Slope'},
+            'oldpeak': {'min': 0, 'max': 6.5, 'type': 'float', 'label': 'ST Depression'},
+            'slope': {'min': 0, 'max': 3, 'type': 'int', 'label': 'Slope'},
             'ca': {'min': 0, 'max': 4, 'type': 'int', 'label': 'Major Vessels'},
-            'thal': {'min': 0, 'max': 3, 'type': 'int', 'label': 'Thalassemia'},
+            'thal': {'min': 0, 'max': 7, 'type': 'int', 'label': 'Thalassemia'},
         }
         
         self.load_models()
